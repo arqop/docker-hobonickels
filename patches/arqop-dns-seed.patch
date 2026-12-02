@@ -1,0 +1,8 @@
+--- a/src/net.cpp
++++ b/src/net.cpp
+@@ -1290,6 +1290,7 @@ static const char *strDNSSeed[][2] = {
+     {"hbnnode1", "192.183.213.223"},
+     {"hbnnode2", "92.232.112.174"},
+     {"hbnnode3", "94.23.147.205"},
++    {"arqop", "seed.hbn.arqop.org"},
+ };
