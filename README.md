@@ -1,5 +1,7 @@
 # ARQOP HoboNickels image
 
+[![Image build](https://github.com/arqop/docker-hobonickels/actions/workflows/publish.yml/badge.svg)](https://github.com/arqop/docker-hobonickels/actions/workflows/publish.yml)
+
 This repository builds HoboNickels for `linux/amd64` from [`arqop/HoboNickels`](https://github.com/arqop/HoboNickels), pinned to commit `5d25c6192234e79b302efbad146afce160858b1b` (the staking wallet lock-order fix). The codeload archive SHA-256 is `782707c4d4c7f38c02c188969068803c7043c42727fba345a00b14d9836c7673`. The Docker build applies the ARQOP DNS seed patch in `patches/arqop-dns-seed.patch` (`seed.hbn.arqop.org`).
 
 The image builds the daemon with CMake on Ubuntu 24.04, checks runtime library links, runs as UID/GID 10001 with a real `/home/hobonickels`, and line-buffers daemon output with `stdbuf`. It starts `hobonickelsd` directly; Compose supplies its data and config paths. Image materials use MIT; the source `COPYING` notice is retained in `/usr/share/doc/hobonickels/`.

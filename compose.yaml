@@ -1,5 +1,8 @@
 services:
   hobonickels-coind:
+    networks:
+      hobonickels_rpc_backend:
+        ipv4_address: 10.240.34.2
     image: ghcr.io/arqop/hobonickels:v2.3.6.0-arqop1
     platform: linux/amd64
     restart: unless-stopped
@@ -13,9 +16,17 @@ services:
         target: /home/hobonickels/.HoboNickels
         bind: {create_host_path: false}
     healthcheck:
-      test: ["CMD", "hobonickelsd", "-datadir=/home/hobonickels/.HoboNickels", "-conf=/home/hobonickels/.HoboNickels/HoboNickels.conf", "getinfo"]
+      test: ["CMD", "hobonickelsd", "-datadir=/home/hobonickels/.HoboNickels", "-conf=/home/hobonickels/.HoboNickels/HoboNickels.conf", "-rpcconnect=10.240.34.2", "getblockcount"]
       interval: 30s
-      timeout: 10s
-      retries: 6
-      start_period: 3m
+      timeout: 60s
+      retries: 10
+      start_period: 30m
     logging: {driver: local}
+
+networks:
+  hobonickels_rpc_backend:
+    driver: bridge
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: "10.240.34.0/24"
