@@ -3,7 +3,7 @@ services:
     networks:
       hobonickels_rpc_backend:
         ipv4_address: 10.240.34.2
-    image: ghcr.io/arqop/hobonickels:v2.3.6.0-arqop1
+    image: ghcr.io/arqop/hobonickels:v2.3.6.0-arqop2
     platform: linux/amd64
     restart: unless-stopped
     stop_grace_period: 2m
